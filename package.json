@@ -1,0 +1,31 @@
+{
+  "name": "notesystem",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "dev:mobile": "next dev -H 0.0.0.0 -p 3000",
+    "share:mobile": "npx localtunnel --port 3000",
+    "mongo:local": "node scripts/start-local-mongo.js",
+    "db:seed": "node scripts/seed-db.js",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie": "^0.5.0",
+    "dotenv": "^17.3.1",
+    "jsonwebtoken": "^9.0.0",
+    "mongodb": "^5.9.0",
+    "next": "^13.5.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-icons": "^5.6.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.0",
+    "mongodb-memory-server": "^10.1.4",
+    "postcss": "^8.4.0",
+    "tailwindcss": "^3.4.0"
+  }
+}
