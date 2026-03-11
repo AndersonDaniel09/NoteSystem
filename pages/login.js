@@ -10,8 +10,8 @@ export default function Login() {
   const [mouse, setMouse] = useState({ x: 50, y: 50 })
   const router = useRouter()
 
-  const lookX = ((mouse.x - 50) / 50) * 4
-  const lookY = ((mouse.y - 50) / 50) * 4
+  const lookX = ((mouse.x - 50) / 50) * 7
+  const lookY = ((mouse.y - 50) / 50) * 5.5
 
   async function handle(e) {
     e.preventDefault()
@@ -65,19 +65,34 @@ export default function Login() {
             </p>
 
             <div
-              className={`owl mt-8 ${passwordFocused ? 'cover' : ''}`}
+              className={`fox mt-8 ${passwordFocused ? 'cover' : ''}`}
               style={{ '--look-x': `${lookX}px`, '--look-y': `${lookY}px` }}
               aria-hidden="true"
             >
-              <div className="owl-ear owl-ear-left" />
-              <div className="owl-ear owl-ear-right" />
-              <div className="owl-face">
-                <div className="owl-eye"><span className="owl-pupil" /></div>
-                <div className="owl-eye"><span className="owl-pupil" /></div>
-                <div className="owl-beak" />
+              <div className="fox-glow" />
+              <div className="fox-head">
+                <div className="fox-ear fox-ear-left"><span className="fox-ear-inner" /></div>
+                <div className="fox-ear fox-ear-right"><span className="fox-ear-inner" /></div>
+
+                <div className="fox-brow fox-brow-left" />
+                <div className="fox-brow fox-brow-right" />
+
+                <div className="fox-eye fox-eye-left">
+                  <span className="fox-pupil"><span className="fox-spark" /></span>
+                </div>
+                <div className="fox-eye fox-eye-right">
+                  <span className="fox-pupil"><span className="fox-spark" /></span>
+                </div>
+
+                <div className="fox-muzzle">
+                  <div className="fox-nose" />
+                  <div className="fox-mouth fox-mouth-left" />
+                  <div className="fox-mouth fox-mouth-right" />
+                </div>
               </div>
-              <div className="owl-paw owl-paw-left" />
-              <div className="owl-paw owl-paw-right" />
+
+              <div className="fox-paw fox-paw-left" />
+              <div className="fox-paw fox-paw-right" />
             </div>
           </div>
 
@@ -175,113 +190,202 @@ export default function Login() {
           animation-delay: -5s;
         }
 
-        .owl {
+        .fox {
           position: relative;
-          width: 130px;
-          height: 122px;
+          width: 168px;
+          height: 156px;
+          animation: breathe 4s ease-in-out infinite;
         }
 
-        .owl-face {
+        .fox-glow {
           position: absolute;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          margin: 0 auto;
-          width: 130px;
-          height: 100px;
-          border-radius: 40px;
-          background: #f8fafc;
-          border: 4px solid #0f172a;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 16px;
-        }
-
-        .owl-ear {
-          position: absolute;
-          top: 0;
-          width: 22px;
-          height: 28px;
-          background: #f8fafc;
-          border: 4px solid #0f172a;
-          border-bottom: 0;
-          border-radius: 16px 16px 0 0;
-        }
-
-        .owl-ear-left {
-          left: 20px;
-          transform: rotate(-8deg);
-        }
-
-        .owl-ear-right {
-          right: 20px;
-          transform: rotate(8deg);
-        }
-
-        .owl-eye {
-          width: 19px;
-          height: 19px;
+          inset: 32px 20px 4px;
           border-radius: 9999px;
-          background: #f8fafc;
-          border: 2px solid #0f172a;
-          box-shadow: 0 0 0 4px #dbeafe;
-          position: relative;
+          background: radial-gradient(circle at 50% 40%, rgba(255, 214, 170, 0.32) 0%, rgba(251, 146, 60, 0.08) 56%, transparent 78%);
+          filter: blur(8px);
+        }
+
+        .fox-head {
+          position: absolute;
+          inset: 14px 16px 10px;
+          border-radius: 44% 44% 46% 46%;
+          background: radial-gradient(circle at 52% 25%, #ffbb6e 0%, #fb923c 34%, #b45309 100%);
+          box-shadow: inset 0 -8px 14px rgba(120, 53, 15, 0.35), 0 12px 20px rgba(15, 23, 42, 0.28);
+        }
+
+        .fox-ear {
+          position: absolute;
+          top: -22px;
+          width: 42px;
+          height: 56px;
+          border-radius: 80% 20% 72% 28%;
+          background: linear-gradient(160deg, #c2410c 0%, #9a3412 100%);
+          box-shadow: inset -6px -6px 8px rgba(124, 45, 18, 0.55);
           overflow: hidden;
         }
 
-        .owl-pupil {
+        .fox-ear-left {
+          left: 12px;
+          transform: rotate(-16deg);
+        }
+
+        .fox-ear-right {
+          right: 12px;
+          transform: scaleX(-1) rotate(-16deg);
+        }
+
+        .fox-ear-inner {
+          position: relative;
+          display: block;
+          width: 24px;
+          height: 34px;
+          margin: 9px 0 0 7px;
+          border-radius: 70% 30% 70% 30%;
+          background: linear-gradient(180deg, #ffd4b0 0%, #fdba74 100%);
+          opacity: 0.92;
+        }
+
+        .fox-brow {
+          position: absolute;
+          top: 48px;
+          width: 28px;
+          height: 6px;
+          border-radius: 9999px;
+          background: rgba(124, 45, 18, 0.65);
+        }
+
+        .fox-brow-left {
+          left: 40px;
+          transform: rotate(8deg);
+        }
+
+        .fox-brow-right {
+          right: 40px;
+          transform: rotate(-8deg);
+        }
+
+        .fox-eye {
+          position: absolute;
+          top: 58px;
+          width: 22px;
+          height: 18px;
+          border-radius: 9999px;
+          background: #fff7ed;
+          box-shadow: inset 0 -2px 1px rgba(251, 146, 60, 0.35);
+          overflow: hidden;
+          animation: blink 6s infinite;
+        }
+
+        .fox-eye-left {
+          left: 44px;
+        }
+
+        .fox-eye-right {
+          right: 44px;
+        }
+
+        .fox-pupil {
           position: absolute;
           top: 50%;
           left: 50%;
-          width: 9px;
-          height: 9px;
+          width: 11px;
+          height: 11px;
           border-radius: 9999px;
-          background: #0f172a;
+          background: #1f2937;
           transform: translate(calc(-50% + var(--look-x, 0px)), calc(-50% + var(--look-y, 0px)));
-          transition: transform 120ms ease;
+          transition: transform 60ms ease-out;
+          will-change: transform;
         }
 
-        .owl-beak {
+        .fox-spark {
           position: absolute;
-          bottom: 26px;
+          top: 2px;
+          left: 2px;
+          width: 3px;
+          height: 3px;
+          border-radius: 9999px;
+          background: #ffffff;
+          opacity: 0.95;
+        }
+
+        .fox-muzzle {
+          position: absolute;
+          left: 50%;
+          bottom: 20px;
+          transform: translateX(-50%);
+          width: 70px;
+          height: 44px;
+          border-radius: 42% 42% 48% 48%;
+          background: linear-gradient(180deg, #fff7ed 0%, #ffedd5 100%);
+          box-shadow: inset 0 -3px 6px rgba(251, 146, 60, 0.2);
+        }
+
+        .fox-nose {
+          position: absolute;
+          top: 10px;
           left: 50%;
           transform: translateX(-50%);
-          width: 0;
-          height: 0;
-          border-left: 8px solid transparent;
-          border-right: 8px solid transparent;
-          border-top: 12px solid #f59e0b;
+          width: 16px;
+          height: 10px;
+          border-radius: 9999px;
+          background: #0c0c0c;
         }
 
-        .owl-paw {
+        .fox-mouth {
           position: absolute;
-          top: 44px;
-          width: 22px;
-          height: 48px;
+          bottom: 10px;
+          width: 16px;
+          height: 8px;
+          border: 2px solid #9a3412;
+          border-top: 0;
+          border-left: 0;
+          border-right: 0;
+          border-radius: 0 0 9999px 9999px;
+        }
+
+        .fox-mouth-left {
+          left: 17px;
+          transform: rotate(6deg);
+        }
+
+        .fox-mouth-right {
+          right: 17px;
+          transform: rotate(-6deg);
+        }
+
+        .fox-paw {
+          position: absolute;
+          top: 84px;
+          width: 34px;
+          height: 72px;
           border-radius: 9999px;
-          background: #e2e8f0;
-          border: 3px solid #0f172a;
-          transition: transform 220ms ease;
+          background: linear-gradient(180deg, #fdba74 0%, #ea580c 100%);
+          border: 2px solid rgba(124, 45, 18, 0.35);
+          box-shadow: inset 0 -8px 8px rgba(124, 45, 18, 0.35);
+          transition: transform 260ms ease;
           transform-origin: top center;
         }
 
-        .owl-paw-left {
-          left: 20px;
-          transform: rotate(18deg) translateY(26px);
+        .fox-paw-left {
+          left: 28px;
+          transform: rotate(14deg) translateY(20px);
         }
 
-        .owl-paw-right {
-          right: 20px;
-          transform: rotate(-18deg) translateY(26px);
+        .fox-paw-right {
+          right: 28px;
+          transform: rotate(-14deg) translateY(20px);
         }
 
-        .owl.cover .owl-paw-left {
-          transform: rotate(-6deg) translate(18px, -2px);
+        .fox.cover .fox-paw-left {
+          transform: rotate(-8deg) translate(18px, -26px);
         }
 
-        .owl.cover .owl-paw-right {
-          transform: rotate(6deg) translate(-18px, -2px);
+        .fox.cover .fox-paw-right {
+          transform: rotate(8deg) translate(-18px, -26px);
+        }
+
+        .fox.cover .fox-eye {
+          filter: brightness(0.92);
         }
 
         @keyframes float {
@@ -291,6 +395,29 @@ export default function Login() {
           }
           50% {
             transform: translateY(-14px);
+          }
+        }
+
+        @keyframes blink {
+          0%,
+          46%,
+          52%,
+          100% {
+            transform: scaleY(1);
+          }
+          48%,
+          50% {
+            transform: scaleY(0.08);
+          }
+        }
+
+        @keyframes breathe {
+          0%,
+          100% {
+            transform: translateY(0);
+          }
+          50% {
+            transform: translateY(-3px);
           }
         }
       `}</style>
